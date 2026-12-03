@@ -31,6 +31,16 @@ CartPole-v1에서 PPO를 직접 구현해 검증한 뒤, 협력 멀티에이전�
 
 Drive에서 확인한 실행은 CartPole PPO, IPPO 기준선, IPPO 500K 연장 학습, IPPO v5입니다. [결과 README](results/)에서 각 실행의 CSV, 설정, 체크포인트 및 학습 곡선 파일 목록을 확인할 수 있습니다. v3·v4·v8의 표 수치는 공유 대화의 평가 기록을 인용합니다. Drive의 v5 폴더에서 집계한 greedy 평가 수치가 대화의 v8 결과와 일치합니다. 설정 파일에는 v5로 기록되어 있어, 실행 출처를 확인하기 전까지 이 CSV를 독립적인 v5 또는 v8 재현 결과로 사용하지 않습니다. 최종 보고서와 발표용 그림은 [report/](report/)에 추가합니다.
 
+## 학습 노트
+
+프로젝트를 진행하며 정리한 [학습 노트](docs/study-notes/)입니다.
+
+| 노트 | 프로젝트와의 연결 |
+| --- | --- |
+| [PPO](docs/study-notes/ppo.pdf) | Actor–critic, GAE, clipped objective를 공부하고 CartPole-v1 PPO 구현에 적용했습니다. |
+| [IPPO](docs/study-notes/ippo.pdf) | 로컬 관측 기반 정책과 가치 함수, 파라미터 공유를 정리하고 Simple Spread에서 IPPO 기준선과 공유 모델을 비교했습니다. |
+| [CTDE](docs/study-notes/ctde.pdf) | 협력 환경의 비정상성과 중앙집중형 학습·분산 실행을 정리했습니다. 학습 중 critic은 전역 정보를 쓰고 실행 중 actor는 로컬 관측을 쓰는 구조를 후속 MAPPO 비교에 적용할 계획입니다. |
+
 ## 실행
 
 실험 노트북을 추가한 뒤 Google Colab에서 실행합니다. 노트북의 설치 셀과 설정 셀을 먼저 실행하고 학습, 평가, 저장 셀을 순서대로 실행합니다. v8의 기록된 설정은 학습 시드 42, 환경 스텝 200,000회, 에피소드 최대 25스텝, 평가 모드별 100에피소드입니다. 여러 모델을 비교할 때는 학습 예산과 평가 시드, 에피소드 길이를 맞춥니다.
